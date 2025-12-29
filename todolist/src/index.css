@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply box-border;
+  }
+
+  body {
+    @apply m-0 p-0 font-sans antialiased;
+    background: linear-gradient(135deg,
+      #FFE5F1 0%,
+      #FFD4E5 25%,
+      #E5D4FF 50%,
+      #D4E5FF 75%,
+      #FFE5D4 100%
+    );
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .card-candy {
+    @apply bg-white/80 backdrop-blur-sm rounded-3xl p-6 shadow-candy
+           transition-all duration-300 hover:shadow-candy-lg;
+  }
+
+  .btn-candy {
+    @apply px-6 py-3 rounded-full font-semibold text-white
+           bg-gradient-to-r from-candy-pink to-candy-rose
+           shadow-candy transition-all duration-300
+           hover:shadow-candy-lg hover:scale-105 active:scale-95
+           disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-candy-secondary {
+    @apply px-4 py-2 rounded-full font-medium
+           bg-white/60 text-candy-pink border-2 border-candy-pink/30
+           transition-all duration-300
+           hover:bg-candy-pink/10 hover:border-candy-pink
+           active:scale-95;
+  }
+
+  .input-candy {
+    @apply w-full px-4 py-3 rounded-2xl
+           bg-white/60 backdrop-blur-sm
+           border-2 border-candy-pink/20
+           text-gray-800 placeholder-candy-pink/50
+           transition-all duration-300
+           focus:outline-none focus:border-candy-pink focus:bg-white/80
+           focus:shadow-candy;
+  }
+
+  .checkbox-candy {
+    @apply w-6 h-6 rounded-lg border-2 border-candy-pink/40
+           bg-white/60 cursor-pointer
+           transition-all duration-300
+           checked:bg-gradient-to-br checked:from-candy-pink checked:to-candy-rose
+           checked:border-candy-pink;
+  }
+}
+
+@layer utilities {
+  .text-gradient-candy {
+    @apply bg-gradient-to-r from-candy-pink via-candy-lavender to-candy-sky
+           bg-clip-text text-transparent;
+  }
+
+  .scrollbar-candy {
+    scrollbar-width: thin;
+    scrollbar-color: #FFB3D9 transparent;
+  }
+
+  .scrollbar-candy::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  .scrollbar-candy::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-candy::-webkit-scrollbar-thumb {
+    background: #FFB3D9;
+    border-radius: 10px;
+  }
+
+  .scrollbar-candy::-webkit-scrollbar-thumb:hover {
+    background: #FF99CC;
+  }
+}
